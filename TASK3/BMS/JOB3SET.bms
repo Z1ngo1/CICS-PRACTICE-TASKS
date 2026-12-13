@@ -12,7 +12,7 @@ JOB3MAP  DFHMDI SIZE=(24,80),LINE=1,COLUMN=1
                ATTRB=PROT,                                             X
                COLOR=NEUTRAL,                                          X
                INITIAL='===============================================X
-               ================================='
+               ================================'
          DFHMDF POS=(02,25),                                           X
                LENGTH=22,                                              X
                ATTRB=PROT,                                             X
@@ -24,7 +24,7 @@ JOB3MAP  DFHMDI SIZE=(24,80),LINE=1,COLUMN=1
                COLOR=NEUTRAL,                                          X
                INITIAL='======================'
 ***********************************************************************
-** ACCOUNT NUMBER
+** ACCOUNT NUMBER - UNPROTECTED, 10 CHAR, INITIAL CURSOR
 ***********************************************************************
          DFHMDF POS=(05,02),                                           X
                LENGTH=15,                                              X
@@ -40,7 +40,7 @@ ACCNBR   DFHMDF POS=(05,19),                                           X
                LENGTH=1,                                               X
                ATTRB=ASKIP
 ***********************************************************************
-** ACCOUNT HOLDER
+** ACCOUNT HOLDER - PROTECTED, 30 CHAR, DISPLAY ONLY
 ***********************************************************************
          DFHMDF POS=(07,02),                                           X
                LENGTH=15,                                              X
@@ -56,7 +56,7 @@ ACCHLDR  DFHMDF POS=(07,19),                                           X
                LENGTH=1,                                               X
                ATTRB=ASKIP
 ***********************************************************************
-** ACCOUNT TYPE
+** ACCOUNT TYPE - PROTECTED, 1 CHAR (S=SAVINGS, C=CHECKING)
 ***********************************************************************
          DFHMDF POS=(08,02),                                           X
                LENGTH=15,                                              X
@@ -72,7 +72,7 @@ ACCTYPE  DFHMDF POS=(08,19),                                           X
                LENGTH=1,                                               X
                ATTRB=ASKIP
 ***********************************************************************
-** ACCOUNT STATUS
+** ACCOUNT STATUS - PROTECTED, 1 CHAR (A=ACTIVE, F=FROZEN, C=CLOSED)
 ***********************************************************************
          DFHMDF POS=(09,02),                                           X
                LENGTH=15,                                              X
@@ -88,7 +88,7 @@ ACCSTAT  DFHMDF POS=(09,19),                                           X
                LENGTH=1,                                               X
                ATTRB=ASKIP
 ***********************************************************************
-** CURRENT BALANCE
+** CURRENT BALANCE - PROTECTED, 18 CHAR, FORMATTED AT RUNTIME
 ***********************************************************************
          DFHMDF POS=(11,02),                                           X
                LENGTH=16,                                              X
@@ -104,7 +104,7 @@ CURBAL   DFHMDF POS=(11,20),                                           X
                LENGTH=1,                                               X
                ATTRB=ASKIP
 ***********************************************************************
-** ACTION
+** ACTION - PROT AT START, 1 CHAR, UNLOCKED AT RUNTIME BY ATMTASK3
 ***********************************************************************
          DFHMDF POS=(14,02),                                           X
                LENGTH=7,                                               X
@@ -125,7 +125,7 @@ ACTION   DFHMDF POS=(14,10),                                           X
                COLOR=BLUE,                                             X
                INITIAL='(1=DEPOSIT  2=WITHDRAW  3=INQUIRY)'
 ***********************************************************************
-** AMOUNT
+** AMOUNT - PROT AT START, 13 CHAR, UNLOCKED AT RUNTIME BY ATMTASK3
 ***********************************************************************
          DFHMDF POS=(16,02),                                           X
                LENGTH=7,                                               X
@@ -141,7 +141,7 @@ AMOUNT   DFHMDF POS=(16,10),                                           X
                LENGTH=1,                                               X
                ATTRB=ASKIP
 ***********************************************************************
-** MESSAGE
+** MESSAGE - PROTECTED, 55 CHAR, COLOR/TEXT SET AT RUNTIME BY ATMTASK3
 ***********************************************************************
          DFHMDF POS=(20,02),                                           X
                LENGTH=8,                                               X
@@ -157,7 +157,7 @@ MSG      DFHMDF POS=(20,11),                                           X
                LENGTH=1,                                               X
                ATTRB=ASKIP
 ***********************************************************************
-** COMMANDS
+** COMMANDS - PROTECTED, DISPLAY ONLY
 ***********************************************************************
          DFHMDF POS=(23,01),                                           X
                LENGTH=21,                                              X
@@ -169,6 +169,7 @@ MSG      DFHMDF POS=(20,11),                                           X
                ATTRB=PROT,                                             X
                COLOR=NEUTRAL,                                          X
                INITIAL='===============================================X
-               ================================='
+               ================================'
+***********************************************************************
          DFHMSD TYPE=FINAL
          END
