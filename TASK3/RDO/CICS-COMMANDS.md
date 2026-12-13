@@ -96,7 +96,7 @@ CEMT SET FILE(ATMTASK3) READ UPDATE
 CEMT SET PROGRAM(ATMTASK3) NEWCOPY
 
 # Load the new version of the mapset after each reassemble
-CEMT SET MAPSET(JOB3SET) NEWCOPY
+CEMT SET PROG(JOB3SET) NEWCOPY
 ```
 
 ## Check Records (CECI)
