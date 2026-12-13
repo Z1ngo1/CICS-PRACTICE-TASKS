@@ -1,0 +1,26 @@
+IDCAMS  SYSTEM SERVICES                                           TIME: 12:21:38
+                                                                                
+  DELETE Z73460.TASK3.CICS.BANK.ACCT PURGE CLUSTER                              
+IDC0550I ENTRY (D) Z73460.TASK3.CICS.BANK.ACCT.DATA DELETED                     
+IDC0550I ENTRY (I) Z73460.TASK3.CICS.BANK.ACCT.INDEX DELETED                    
+IDC0550I ENTRY (C) Z73460.TASK3.CICS.BANK.ACCT DELETED                          
+IDC0001I FUNCTION COMPLETED, HIGHEST CONDITION CODE WAS 0                       
+                                                                                
+  SET MAXCC = 0                                                                 
+                                                                                
+  DEFINE CLUSTER (NAME(Z73460.TASK3.CICS.BANK.ACCT) -                           
+          RECORDSIZE(100 100)       -                                           
+          TRACKS(1 1)               -                                           
+          KEYS(10 0)                -                                           
+          FREESPACE(10 20)          -                                           
+          SHAREOPTIONS(2 3)         -                                           
+          INDEXED)                  -                                           
+  DATA (NAME(Z73460.TASK3.CICS.BANK.ACCT.DATA)) -                               
+  INDEX (NAME(Z73460.TASK3.CICS.BANK.ACCT.INDEX))                               
+IDC0508I DATA ALLOCATION STATUS FOR VOLUME ZXPL01 IS 0                          
+IDC0509I INDEX ALLOCATION STATUS FOR VOLUME ZXPL01 IS 0                         
+IDC0181I STORAGECLASS USED IS ZXPS                                              
+IDC0181I DATACLASS USED IS ZXPD                                                 
+IDC0001I FUNCTION COMPLETED, HIGHEST CONDITION CODE WAS 0                       
+                                                                                
+IDC0002I IDCAMS PROCESSING COMPLETE. MAXIMUM CONDITION CODE WAS 0               
