@@ -8,10 +8,10 @@
 //*---------------------------------------------------------------------
 //* SOURCE PROGRAM TO TRANSLATE/COMPILE
 //*---------------------------------------------------------------------
-//COBOL.SYSIN  DD DISP=SHR,DSN=Z73460.COB.CICS.PRAC(ATMPGM3)
+//COBOL.SYSIN  DD DISP=SHR,DSN=Z73460.COB.CICS.PRAC(ATMTASK3)
 //*---------------------------------------------------------------------
 //* COPYBOOK LIBRARIES: CICS-SUPPLIED + PROJECT COPYBOOKS
-//* (JOB3SET SYMBOLIC MAP AND OPERREC RECORD LAYOUT)
+//* (JOB3SET SYMBOLIC MAP ATMTASK3 RECORD LAYOUT)
 //*---------------------------------------------------------------------
 //COBOL.SYSLIB DD DISP=SHR,DSN=DFH620.CICS.SDFHCOB
 //             DD DISP=SHR,DSN=Z73460.CICS.COPYLIB
@@ -21,10 +21,10 @@
 //*---------------------------------------------------------------------
 //LKED.SYSLMOD DD DISP=SHR,DSN=Z73460.CICS.PROD.DFHLOAD
 //*---------------------------------------------------------------------
-//* LINKAGE EDITOR CONTROL: NAME THE OUTPUT MODULE ATMPGM2 (REPLACE
+//* LINKAGE EDITOR CONTROL: NAME THE OUTPUT MODULE ATMTASK3 (REPLACE
 //* IF IT ALREADY EXISTS)
 //*---------------------------------------------------------------------
 //LKED.SYSIN   DD *,SYMBOLS=EXECSYS
-  NAME ATMPGM3(R)
+  NAME ATMTASK3(R)
 /*
 //
