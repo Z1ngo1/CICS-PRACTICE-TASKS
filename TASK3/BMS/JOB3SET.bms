@@ -119,6 +119,11 @@ ACTION   DFHMDF POS=(14,10),                                           X
          DFHMDF POS=(14,12),                                           X
                LENGTH=1,                                               X
                ATTRB=ASKIP
+         DFHMDF POS=(14,14),                                           X
+               LENGTH=34,                                              X
+               ATTRB=PROT,                                             X
+               COLOR=BLUE,                                             X
+               INITIAL='(1=DEPOSIT  2=WITHDRAW  3=INQUIRY)'
 ***********************************************************************
 ** AMOUNT
 ***********************************************************************
