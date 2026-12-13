@@ -1,0 +1,22 @@
+IDCAMS  SYSTEM SERVICES                                           TIME: 12:21:41
+                                                                                
+  PRINT INDATASET(Z73460.TASK3.CICS.BANK.ACCT) CHARACTER                        
+IDCAMS  SYSTEM SERVICES                                           TIME: 12:21:41
+LISTING OF DATA SET -Z73460.TASK3.CICS.BANK.ACCT                                
+KEY OF RECORD - 1000000001                                                      
+1000000001JOHN SMITH                    0000000100000AS20250115                 
+KEY OF RECORD - 1000000002                                                      
+1000000002MARIA GARCIA                  0000001250050CS20250215                 
+KEY OF RECORD - 1000000003                                                      
+1000000003ROBERT JOHNSON                0000000010001AC20250120                 
+KEY OF RECORD - 1000000004                                                      
+1000000004LISA ANDERSON                 0000000095000FS20241201                 
+KEY OF RECORD - 1000000005                                                      
+1000000005JAMES WILSON                  0000000000000CC20240601                 
+KEY OF RECORD - 1000000006                                                      
+1000000006MICHAEL BROWN                 0001234567890AS20250301                 
+IDC0005I NUMBER OF RECORDS PROCESSED WAS 6                                      
+IDC0001I FUNCTION COMPLETED, HIGHEST CONDITION CODE WAS 0                       
+IDCAMS  SYSTEM SERVICES                                           TIME: 12:21:41
+                                                                                
+IDC0002I IDCAMS PROCESSING COMPLETE. MAXIMUM CONDITION CODE WAS 0               
