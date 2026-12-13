@@ -1,0 +1,8 @@
+       01 ACCOUNT-RECORD.
+          05 ACCT-NUMBER PIC X(10).
+          05 ACCT-HOLDER-NAME PIC X(30).
+          05 ACCT-BALANCE PIC 9(11)V99.
+          05 ACCT-STATUS PIC X(1).
+          05 ACCT-TYPE PIC X(1).
+          05 ACCT-LAST-TXN-DATE PIC 9(8).
+          05 FILLER PIC X(37).
