@@ -1,0 +1,169 @@
+JOB3SET  DFHMSD TYPE=&SYSPARM,                                         X
+               MODE=INOUT,                                             X
+               CTRL=FREEKB,                                            X
+               LANG=COBOL,                                             X
+               TIOAPFX=YES,                                            X
+               DSATTS=(COLOR,HILIGHT),                                 X
+               MAPATTS=(COLOR,HILIGHT),                                X
+               STORAGE=AUTO
+JOB3MAP  DFHMDI SIZE=(24,80),LINE=1,COLUMN=1
+         DFHMDF POS=(01,01),                                           X
+               LENGTH=79,                                              X
+               ATTRB=PROT,                                             X
+               COLOR=NEUTRAL,                                          X
+               INITIAL='===============================================X
+               ================================='
+         DFHMDF POS=(02,25),                                           X
+               LENGTH=22,                                              X
+               ATTRB=PROT,                                             X
+               COLOR=NEUTRAL,                                          X
+               INITIAL='ATM ACCOUNT MANAGEMENT'
+         DFHMDF POS=(03,25),                                           X
+               LENGTH=22,                                              X
+               ATTRB=PROT,                                             X
+               COLOR=NEUTRAL,                                          X
+               INITIAL='======================'
+***********************************************************************
+** ACCOUNT NUMBER
+***********************************************************************
+         DFHMDF POS=(05,02),                                           X
+               LENGTH=15,                                              X
+               ATTRB=PROT,                                             X
+               COLOR=GREEN,                                            X
+               INITIAL='ACCOUNT NUMBER:'
+ACCNBR   DFHMDF POS=(05,19),                                           X
+               LENGTH=10,                                              X
+               ATTRB=(UNPROT,IC),                                      X
+               HILIGHT=UNDERLINE,                                      X
+               COLOR=TURQUOISE
+         DFHMDF POS=(05,30),                                           X
+               LENGTH=1,                                               X
+               ATTRB=ASKIP
+***********************************************************************
+** ACCOUNT HOLDER
+***********************************************************************
+         DFHMDF POS=(07,02),                                           X
+               LENGTH=15,                                              X
+               ATTRB=PROT,                                             X
+               COLOR=GREEN,                                            X
+               INITIAL='ACCOUNT HOLDER:'
+ACCHLDR  DFHMDF POS=(07,19),                                           X
+               LENGTH=30,                                              X
+               ATTRB=PROT,                                             X
+               HILIGHT=UNDERLINE,                                      X
+               COLOR=TURQUOISE
+         DFHMDF POS=(07,50),                                           X
+               LENGTH=1,                                               X
+               ATTRB=ASKIP
+***********************************************************************
+** ACCOUNT TYPE
+***********************************************************************
+         DFHMDF POS=(08,02),                                           X
+               LENGTH=15,                                              X
+               ATTRB=PROT,                                             X
+               COLOR=GREEN,                                            X
+               INITIAL='ACCOUNT TYPE  :'
+ACCTYPE  DFHMDF POS=(08,19),                                           X
+               LENGTH=1,                                               X
+               ATTRB=PROT,                                             X
+               HILIGHT=UNDERLINE,                                      X
+               COLOR=TURQUOISE
+         DFHMDF POS=(08,21),                                           X
+               LENGTH=1,                                               X
+               ATTRB=ASKIP
+***********************************************************************
+** ACCOUNT STATUS
+***********************************************************************
+         DFHMDF POS=(09,02),                                           X
+               LENGTH=15,                                              X
+               ATTRB=PROT,                                             X
+               COLOR=GREEN,                                            X
+               INITIAL='ACCOUNT STATUS:'
+ACCSTAT  DFHMDF POS=(09,19),                                           X
+               LENGTH=1,                                               X
+               ATTRB=PROT,                                             X
+               HILIGHT=UNDERLINE,                                      X
+               COLOR=TURQUOISE
+         DFHMDF POS=(09,21),                                           X
+               LENGTH=1,                                               X
+               ATTRB=ASKIP
+***********************************************************************
+** CURRENT BALANCE
+***********************************************************************
+         DFHMDF POS=(11,02),                                           X
+               LENGTH=16,                                              X
+               ATTRB=PROT,                                             X
+               COLOR=GREEN,                                            X
+               INITIAL='CURRENT BALANCE:'
+CURBAL   DFHMDF POS=(11,20),                                           X
+               LENGTH=18,                                              X
+               ATTRB=PROT,                                             X
+               HILIGHT=UNDERLINE,                                      X
+               COLOR=TURQUOISE
+         DFHMDF POS=(11,39),                                           X
+               LENGTH=1,                                               X
+               ATTRB=ASKIP
+***********************************************************************
+** ACTION
+***********************************************************************
+         DFHMDF POS=(14,02),                                           X
+               LENGTH=7,                                               X
+               ATTRB=PROT,                                             X
+               COLOR=GREEN,                                            X
+               INITIAL='ACTION:'
+ACTION   DFHMDF POS=(14,10),                                           X
+               LENGTH=1,                                               X
+               ATTRB=PROT,                                             X
+               HILIGHT=UNDERLINE,                                      X
+               COLOR=TURQUOISE
+         DFHMDF POS=(14,12),                                           X
+               LENGTH=1,                                               X
+               ATTRB=ASKIP
+***********************************************************************
+** AMOUNT
+***********************************************************************
+         DFHMDF POS=(16,02),                                           X
+               LENGTH=7,                                               X
+               ATTRB=PROT,                                             X
+               COLOR=GREEN,                                            X
+               INITIAL='AMOUNT:'
+AMOUNT   DFHMDF POS=(16,10),                                           X
+               LENGTH=13,                                              X
+               ATTRB=PROT,                                             X
+               HILIGHT=UNDERLINE,                                      X
+               COLOR=TURQUOISE
+         DFHMDF POS=(16,24),                                           X
+               LENGTH=1,                                               X
+               ATTRB=ASKIP
+***********************************************************************
+** MESSAGE
+***********************************************************************
+         DFHMDF POS=(20,02),                                           X
+               LENGTH=8,                                               X
+               ATTRB=PROT,                                             X
+               COLOR=GREEN,                                            X
+               INITIAL='MESSAGE:'
+MSG      DFHMDF POS=(20,11),                                           X
+               LENGTH=55,                                              X
+               ATTRB=PROT,                                             X
+               HILIGHT=UNDERLINE,                                      X
+               COLOR=TURQUOISE
+         DFHMDF POS=(20,67),                                           X
+               LENGTH=1,                                               X
+               ATTRB=ASKIP
+***********************************************************************
+** COMMANDS
+***********************************************************************
+         DFHMDF POS=(23,01),                                           X
+               LENGTH=21,                                              X
+               ATTRB=PROT,                                             X
+               COLOR=GREEN,                                            X
+               INITIAL='ENTER=SUBMIT  F3=EXIT'
+         DFHMDF POS=(24,01),                                           X
+               LENGTH=79,                                              X
+               ATTRB=PROT,                                             X
+               COLOR=NEUTRAL,                                          X
+               INITIAL='===============================================X
+               ================================='
+         DFHMSD TYPE=FINAL
+         END
