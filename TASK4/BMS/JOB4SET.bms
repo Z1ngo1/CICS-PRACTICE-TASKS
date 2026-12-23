@@ -1,0 +1,245 @@
+JOB4SET  DFHMSD TYPE=&SYSPARM,                                         X
+               MODE=INOUT,                                             X
+               CTRL=FREEKB,                                            X
+               LANG=COBOL,                                             X
+               TIOAPFX=YES,                                            X
+               DSATTS=(COLOR,HILIGHT),                                 X
+               MAPATTS=(COLOR,HILIGHT),                                X
+               STORAGE=AUTO
+JOB4MAP  DFHMDI SIZE=(24,80),LINE=1,COLUMN=1
+         DFHMDF POS=(01,01),                                           X
+               LENGTH=79,                                              X
+               ATTRB=PROT,                                             X
+               COLOR=NEUTRAL,                                          X
+               INITIAL='===============================================X
+               ================================'
+         DFHMDF POS=(02,24),                                           X
+               LENGTH=29,                                              X
+               ATTRB=PROT,                                             X
+               COLOR=NEUTRAL,                                          X
+               INITIAL='FLIGHT RESERVATION MANAGEMENT'
+         DFHMDF POS=(03,24),                                           X
+               LENGTH=29,                                              X
+               ATTRB=PROT,                                             X
+               COLOR=NEUTRAL,                                          X
+               INITIAL='============================='
+***********************************************************************
+** FLIGHT NUMBER
+***********************************************************************
+         DFHMDF POS=(05,02),                                           X
+               LENGTH=14,                                              X
+               ATTRB=PROT,                                             X
+               COLOR=GREEN,                                            X
+               INITIAL='FLIGHT NUMBER:'
+FLGHTNUM DFHMDF POS=(05,18),                                           X
+               LENGTH=8,                                               X
+               ATTRB=(UNPROT,FSET,IC),                                 X
+               HILIGHT=UNDERLINE,                                      X
+               COLOR=TURQUOISE
+         DFHMDF POS=(05,27),                                           X
+               LENGTH=1,                                               X
+               ATTRB=ASKIP
+***********************************************************************
+** ROUTE
+***********************************************************************
+         DFHMDF POS=(07,02),                                           X
+               LENGTH=14,                                              X
+               ATTRB=PROT,                                             X
+               COLOR=GREEN,                                            X
+               INITIAL='ROUTE        :'
+ROUTE    DFHMDF POS=(07,18),                                           X
+               LENGTH=3,                                               X
+               ATTRB=PROT,                                             X
+               HILIGHT=UNDERLINE,                                      X
+               COLOR=TURQUOISE
+         DFHMDF POS=(07,22),                                           X
+               LENGTH=1,                                               X
+               ATTRB=ASKIP
+         DFHMDF POS=(07,23),                                           X
+               LENGTH=2,                                               X
+               ATTRB=PROT,                                             X
+               COLOR=GREEN,                                            X
+               INITIAL='TO'
+ROUTETO  DFHMDF POS=(07,27),                                           X
+               LENGTH=3,                                               X
+               ATTRB=PROT,                                             X
+               HILIGHT=UNDERLINE,                                      X
+               COLOR=TURQUOISE
+         DFHMDF POS=(07,31),                                           X
+               LENGTH=1,                                               X
+               ATTRB=ASKIP
+***********************************************************************
+** DEPARTURE
+***********************************************************************
+         DFHMDF POS=(08,02),                                           X
+               LENGTH=14,                                              X
+               ATTRB=PROT,                                             X
+               COLOR=GREEN,                                            X
+               INITIAL='DEPARTURE    :'
+DEPART   DFHMDF POS=(08,18),                                           X
+               LENGTH=8,                                               X
+               ATTRB=PROT,                                             X
+               HILIGHT=UNDERLINE,                                      X
+               COLOR=TURQUOISE
+         DFHMDF POS=(08,27),                                           X
+               LENGTH=1,                                               X
+               ATTRB=ASKIP
+         DFHMDF POS=(08,28),                                           X
+               LENGTH=2,                                               X
+               ATTRB=PROT,                                             X
+               COLOR=GREEN,                                            X
+               INITIAL='AT'
+DEPARTAT DFHMDF POS=(08,32),                                           X
+               LENGTH=4,                                               X
+               ATTRB=PROT,                                             X
+               HILIGHT=UNDERLINE,                                      X
+               COLOR=TURQUOISE
+         DFHMDF POS=(08,37),                                           X
+               LENGTH=1,                                               X
+               ATTRB=ASKIP
+***********************************************************************
+** AIRCRAFT
+***********************************************************************
+         DFHMDF POS=(09,02),                                           X
+               LENGTH=14,                                              X
+               ATTRB=PROT,                                             X
+               COLOR=GREEN,                                            X
+               INITIAL='AIRCRAFT     :'
+AIRCRAFT DFHMDF POS=(09,18),                                           X
+               LENGTH=4,                                               X
+               ATTRB=PROT,                                             X
+               HILIGHT=UNDERLINE,                                      X
+               COLOR=TURQUOISE
+         DFHMDF POS=(09,23),                                           X
+               LENGTH=1,                                               X
+               ATTRB=ASKIP
+***********************************************************************
+** TOTAL SEATS
+***********************************************************************
+         DFHMDF POS=(11,02),                                           X
+               LENGTH=17,                                              X
+               ATTRB=PROT,                                             X
+               COLOR=GREEN,                                            X
+               INITIAL='TOTAL SEATS     :'
+TOTALST  DFHMDF POS=(11,20),                                           X
+               LENGTH=3,                                               X
+               ATTRB=PROT,                                             X
+               HILIGHT=UNDERLINE,                                      X
+               COLOR=TURQUOISE
+         DFHMDF POS=(11,24),                                           X
+               LENGTH=1,                                               X
+               ATTRB=ASKIP
+***********************************************************************
+** AVAILABLE SEATS
+***********************************************************************
+         DFHMDF POS=(12,02),                                           X
+               LENGTH=17,                                              X
+               ATTRB=PROT,                                             X
+               COLOR=GREEN,                                            X
+               INITIAL='AVAILABLE SEATS :'
+AVAILBST DFHMDF POS=(12,20),                                           X
+               LENGTH=3,                                               X
+               ATTRB=PROT,                                             X
+               HILIGHT=UNDERLINE,                                      X
+               COLOR=TURQUOISE
+         DFHMDF POS=(12,24),                                           X
+               LENGTH=1,                                               X
+               ATTRB=ASKIP
+***********************************************************************
+** BOOKED SEATS
+***********************************************************************
+         DFHMDF POS=(13,02),                                           X
+               LENGTH=17,                                              X
+               ATTRB=PROT,                                             X
+               COLOR=GREEN,                                            X
+               INITIAL='BOOKED SEATS    :'
+BOOKEDST DFHMDF POS=(13,20),                                           X
+               LENGTH=3,                                               X
+               ATTRB=PROT,                                             X
+               HILIGHT=UNDERLINE,                                      X
+               COLOR=TURQUOISE
+         DFHMDF POS=(13,24),                                           X
+               LENGTH=1,                                               X
+               ATTRB=ASKIP
+***********************************************************************
+** FLIGHT STATUS
+***********************************************************************
+         DFHMDF POS=(15,02),                                           X
+               LENGTH=14,                                              X
+               ATTRB=PROT,                                             X
+               COLOR=GREEN,                                            X
+               INITIAL='FLIGHT STATUS:'
+FLSTATUS DFHMDF POS=(15,17),                                           X
+               LENGTH=1,                                               X
+               ATTRB=PROT,                                             X
+               HILIGHT=UNDERLINE,                                      X
+               COLOR=TURQUOISE
+         DFHMDF POS=(15,19),                                           X
+               LENGTH=1,                                               X
+               ATTRB=ASKIP
+***********************************************************************
+** ACTION
+***********************************************************************
+         DFHMDF POS=(17,02),                                           X
+               LENGTH=7,                                               X
+               ATTRB=PROT,                                             X
+               COLOR=GREEN,                                            X
+               INITIAL='ACTION:'
+ACTION   DFHMDF POS=(17,10),                                           X
+               LENGTH=1,                                               X
+               ATTRB=PROT,                                             X
+               HILIGHT=UNDERLINE,                                      X
+               PICIN='9(1)',                                           X
+               COLOR=TURQUOISE
+         DFHMDF POS=(17,12),                                           X
+               LENGTH=1,                                               X
+               ATTRB=ASKIP
+***********************************************************************
+** NUMBER OF PASSENGERS
+***********************************************************************
+         DFHMDF POS=(19,02),                                           X
+               LENGTH=21,                                              X
+               ATTRB=PROT,                                             X
+               COLOR=GREEN,                                            X
+               INITIAL='NUMBER OF PASSENGERS:'
+NUMOFPAS DFHMDF POS=(19,24),                                           X
+               LENGTH=3,                                               X
+               ATTRB=(PROT,FSET),                                      X
+               HILIGHT=UNDERLINE,                                      X
+               COLOR=TURQUOISE
+         DFHMDF POS=(19,28),                                           X
+               LENGTH=1,                                               X
+               ATTRB=ASKIP
+***********************************************************************
+** MESSAGE
+***********************************************************************
+         DFHMDF POS=(21,02),                                           X
+               LENGTH=8,                                               X
+               ATTRB=PROT,                                             X
+               COLOR=GREEN,                                            X
+               INITIAL='MESSAGE:'
+MSG      DFHMDF POS=(21,11),                                           X
+               LENGTH=50,                                              X
+               ATTRB=PROT,                                             X
+               HILIGHT=UNDERLINE,                                      X
+               COLOR=TURQUOISE
+         DFHMDF POS=(21,62),                                           X
+               LENGTH=1,                                               X
+               ATTRB=ASKIP
+***********************************************************************
+** COMMANDS
+***********************************************************************
+         DFHMDF POS=(23,02),                                           X
+               LENGTH=33,                                              X
+               ATTRB=PROT,                                             X
+               COLOR=BLUE,                                             X
+               INITIAL='ENTER=SUBMIT  F3=EXIT  F8=REFRESH'
+         DFHMDF POS=(24,01),                                           X
+               LENGTH=79,                                              X
+               ATTRB=PROT,                                             X
+               COLOR=NEUTRAL,                                          X
+               INITIAL='===============================================X
+               ================================'
+***********************************************************************
+         DFHMSD TYPE=FINAL
+         END
