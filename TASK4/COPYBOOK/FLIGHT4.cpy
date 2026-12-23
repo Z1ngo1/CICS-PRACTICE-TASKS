@@ -1,0 +1,11 @@
+       01 FLIGHT-RECORD.
+          05 FLT-NUMBER PIC X(6).
+          05 FLT-ORIGIN PIC X(3).
+          05 FLT-DESTINATION PIC X(3).
+          05 FLT-DEPARTURE-DATE PIC 9(8).
+          05 FLT-DEPARTURE-TIME PIC 9(4).
+          05 FLT-TOTAL-SEATS PIC 9(3).
+          05 FLT-AVAILABLE-SEATS PIC 9(3).
+          05 FLT-STATUS PIC X(1).
+          05 FLT-AIRCRAFT-TYPE PIC X(4).
+          05 FILLER PIC X(65).
