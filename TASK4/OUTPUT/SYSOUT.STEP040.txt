@@ -1,0 +1,32 @@
+IDCAMS  SYSTEM SERVICES                                           TIME: 16:32:40
+                                                                                
+  PRINT INDATASET(Z73460.TASK4.CICS.FLIGHTS.MASTER) CHARACTER                   
+IDCAMS  SYSTEM SERVICES                                           TIME: 16:32:40
+LISTING OF DATA SET -Z73460.TASK4.CICS.FLIGHTS.MASTER                           
+KEY OF RECORD - AA1234                                                          
+AA1234JFKLAX202503150800180165S73W                                              
+KEY OF RECORD - AA5678                                                          
+AA5678ORDMIA202503151330120120SD95                                              
+KEY OF RECORD - AA9900                                                          
+AA9900LASMIA202503152200100000S737                                              
+KEY OF RECORD - AF2341                                                          
+AF2341CDGORD202503151145300260SA388                                             
+KEY OF RECORD - BA0012                                                          
+BA0012LHRLAX202503160900350320SB77                                              
+KEY OF RECORD - DL1111                                                          
+DL1111JFKORD202503150700250110SD95                                              
+KEY OF RECORD - DL9900                                                          
+DL9900ATLDFW202503141200200200DAMD                                              
+KEY OF RECORD - LH7823                                                          
+LH7823FRTSYD202503180600420400SB748                                             
+KEY OF RECORD - SW3399                                                          
+SW3399DALORD202503141800180000CCRJ                                              
+KEY OF RECORD - UA4567                                                          
+UA4567SFOORD202503151500150030CA321                                             
+KEY OF RECORD - XX0001                                                          
+XX0001JFKLAX202503150800100050X737                                              
+IDC0005I NUMBER OF RECORDS PROCESSED WAS 11                                     
+IDC0001I FUNCTION COMPLETED, HIGHEST CONDITION CODE WAS 0                       
+IDCAMS  SYSTEM SERVICES                                           TIME: 16:32:40
+                                                                                
+IDC0002I IDCAMS PROCESSING COMPLETE. MAXIMUM CONDITION CODE WAS 0               
