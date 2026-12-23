@@ -21,7 +21,7 @@
 //*---------------------------------------------------------------------
 //LKED.SYSLMOD DD DISP=SHR,DSN=Z73460.CICS.PROD.DFHLOAD
 //*---------------------------------------------------------------------
-//* LINKAGE EDITOR CONTROL: NAME THE OUTPUT MODULE ATMTASK3 (REPLACE
+//* LINKAGE EDITOR CONTROL: NAME THE OUTPUT MODULE FLIGHT4 (REPLACE
 //* IF IT ALREADY EXISTS)
 //*---------------------------------------------------------------------
 //LKED.SYSIN   DD *,SYMBOLS=EXECSYS
