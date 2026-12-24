@@ -8,18 +8,18 @@ Pseudo-conversational CICS application in COBOL (`FLT4` / `FLIGHT4`) with a BMS 
 
 | Folder | Contents |
 |---|---|
-| [BMS](BMS) | [JOB4SET.bms](BMS/JOB4SET.bms) - BMS mapset definition (`JOB4SET` / `JOB4MAP`) |
-| [COBOL](COBOL) | [FLIGHT4.cbl](COBOL/FLIGHT4.cbl) - main CICS COBOL program |
-| [COPYBOOK](COPYBOOK) | [FLIGHT4.cpy](COPYBOOK/FLIGHT4.cpy), [JOB4SET.cpy](COPYBOOK/JOB4SET.cpy) - VSAM record layout and BMS symbolic map |
-| [DATA](DATA) | [CICS.FLIGHTS.MASTER.BEFORE](DATA/CICS.FLIGHTS.MASTER.BEFORE), [CICS.FLIGHTS.MASTER.AFTER](DATA/CICS.FLIGHTS.MASTER.AFTER) - initial and post-test VSAM data |
-| [JCL](JCL) | [DEFKSDS.jcl](JCL/DEFKSDS.jcl), [MAPCOMP.jcl](JCL/MAPCOMP.jcl), [CICSCOB2.jcl](JCL/CICSCOB2.jcl) - VSAM define/load, BMS assembly, COBOL/CICS compile |
-| [OUTPUT](OUTPUT) | [SYSOUT.STEP010.txt](OUTPUT/SYSOUT.STEP010.txt) - [SYSOUT.STEP040.txt](OUTPUT/SYSOUT.STEP040.txt) - compile/link job outputs |
-| [RDO](RDO) | [CICS-COMMANDS.md](RDO/CICS-COMMANDS.md) - CEDA/CEMT/CECI commands used to define, install, and verify resources |
-| [SCREENSHOTS](SCREENSHOTS) | [01](SCREENSHOTS/01-INITIAL-SCREEN.png) - [24](SCREENSHOTS/24-CECI-AFTER-BOOK.png).png - 3270 terminal screenshots from manual testing |
+| [`BMS`](BMS) | [`JOB4SET.bms`](BMS/JOB4SET.bms) - BMS mapset definition (`JOB4SET` / `JOB4MAP`) |
+| [`COBOL`](COBOL) | [`FLIGHT4.cbl`](COBOL/FLIGHT4.cbl) - main CICS COBOL program |
+| [`COPYBOOK`](COPYBOOK) | [`FLIGHT4.cpy`](COPYBOOK/FLIGHT4.cpy), [`JOB4SET.cpy`](COPYBOOK/JOB4SET.cpy) - VSAM record layout and BMS symbolic map |
+| [`DATA`](DATA) | [`CICS.FLIGHTS.MASTER.BEFORE`](DATA/CICS.FLIGHTS.MASTER.BEFORE), [`CICS.FLIGHTS.MASTER.AFTER`](DATA/CICS.FLIGHTS.MASTER.AFTER) - initial and post-test VSAM data |
+| [`JCL`](JCL) | [`DEFKSDS.jcl`](JCL/DEFKSDS.jcl), [`MAPCOMP.jcl`](JCL/MAPCOMP.jcl), [`CICSCOB2.jcl`](JCL/CICSCOB2.jcl) - VSAM define/load, BMS assembly, COBOL/CICS compile |
+| [`OUTPUT`](OUTPUT) | [`SYSOUT.STEP010.txt`](OUTPUT/SYSOUT.STEP010.txt) - [`SYSOUT.STEP040.txt`](OUTPUT/SYSOUT.STEP040.txt) - compile/link job outputs |
+| [`RDO`](RDO) | [`CICS-COMMANDS.md`](RDO/CICS-COMMANDS.md) - CEDA/CEMT/CECI commands used to define, install, and verify resources |
+| [`SCREENSHOTS`](SCREENSHOTS) | [`01`](SCREENSHOTS/01-INITIAL-SCREEN.png)-[`24`](SCREENSHOTS/24-CECI-AFTER-BOOK.png) `.png` - 3270 terminal screenshots from manual testing |
 
 ## Screen Fields
 
-Map `JOB4MAP` in mapset [JOB4SET.bms](BMS/JOB4SET.bms):
+Map `JOB4MAP` in mapset [`JOB4SET.bms`](BMS/JOB4SET.bms):
 
 | Field | Length | Attribute | Description |
 |---|---|---|---|
@@ -49,7 +49,7 @@ Map `JOB4MAP` in mapset [JOB4SET.bms](BMS/JOB4SET.bms):
 | Freespace | `FREESPACE(10 20)` |
 | Shareoptions | `SHAREOPTIONS(2 3)` |
 
-### Record Layout ([FLIGHT4.cpy](COPYBOOK/FLIGHT4.cpy))
+### Record Layout ([`FLIGHT4.cpy`](COPYBOOK/FLIGHT4.cpy))
 
 ```cobol
        01 FLIGHT-RECORD.
@@ -145,7 +145,7 @@ If the user changes `FLGHTNUM` in Phase 1 and presses `ENTER`, the program switc
 
 ## Manual Test Scenarios
 
-Tested on a live 3270 CICS region using the setup in [CICS-COMMANDS.md](RDO/CICS-COMMANDS.md). Initial dataset state is in [CICS.FLIGHTS.MASTER.BEFORE](DATA/CICS.FLIGHTS.MASTER.BEFORE) and final post-test state is in [CICS.FLIGHTS.MASTER.AFTER](DATA/CICS.FLIGHTS.MASTER.AFTER).
+Tested on a live 3270 CICS region using the setup in [`CICS-COMMANDS.md`](RDO/CICS-COMMANDS.md). Initial dataset state is in [`CICS.FLIGHTS.MASTER.BEFORE`](DATA/CICS.FLIGHTS.MASTER.BEFORE) and final post-test state is in [`CICS.FLIGHTS.MASTER.AFTER`](DATA/CICS.FLIGHTS.MASTER.AFTER).
 
 ### A. Start and keys
 
@@ -214,15 +214,15 @@ Tested on a live 3270 CICS region using the setup in [CICS-COMMANDS.md](RDO/CICS
 
 ## How to Run
 
-1. **Mapset** - assemble [MAPCOMP.jcl](JCL/MAPCOMP.jcl) to generate the physical map (`JOB4SET`) and symbolic copybook ([JOB4SET.cpy](COPYBOOK/JOB4SET.cpy)).
-2. **Copybook** - place [FLIGHT4.cpy](COPYBOOK/FLIGHT4.cpy) and [JOB4SET.cpy](COPYBOOK/JOB4SET.cpy) in the copybook library referenced by `SYSLIB`.
-3. **Compile the program** - submit [CICSCOB2.jcl](JCL/CICSCOB2.jcl) to translate, compile, and link-edit [FLIGHT4.cbl](COBOL/FLIGHT4.cbl) into the CICS load library.
-4. **Create and load the VSAM file** - submit [DEFKSDS.jcl](JCL/DEFKSDS.jcl) to define `Z73460.TASK4.CICS.FLIGHTS.MASTER` and load it from [CICS.FLIGHTS.MASTER.BEFORE](DATA/CICS.FLIGHTS.MASTER.BEFORE).
-5. **Define and install resources** - run the `CEDA` commands from [CICS-COMMANDS.md](RDO/CICS-COMMANDS.md) to define and install `MAPSET(JOB4SET)`, `PROGRAM(FLIGHT4)`, `TRANSACTION(FLT4)`, and `FILE(FLIGHT4)`.
+1. **Mapset** - assemble [`MAPCOMP.jcl`](JCL/MAPCOMP.jcl) to generate the physical map (`JOB4SET`) and symbolic copybook ([`JOB4SET.cpy`](COPYBOOK/JOB4SET.cpy)).
+2. **Copybook** - place [`FLIGHT4.cpy`](COPYBOOK/FLIGHT4.cpy) and [`JOB4SET.cpy`](COPYBOOK/JOB4SET.cpy) in the copybook library referenced by `SYSLIB`.
+3. **Compile the program** - submit [`CICSCOB2.jcl`](JCL/CICSCOB2.jcl) to translate, compile, and link-edit [`FLIGHT4.cbl`](COBOL/FLIGHT4.cbl) into the CICS load library.
+4. **Create and load the VSAM file** - submit [`DEFKSDS.jcl`](JCL/DEFKSDS.jcl) to define `Z73460.TASK4.CICS.FLIGHTS.MASTER` and load it from [`CICS.FLIGHTS.MASTER.BEFORE`](DATA/CICS.FLIGHTS.MASTER.BEFORE).
+5. **Define and install resources** - run the `CEDA` commands from [`CICS-COMMANDS.md`](RDO/CICS-COMMANDS.md) to define and install `MAPSET(JOB4SET)`, `PROGRAM(FLIGHT4)`, `TRANSACTION(FLT4)`, and `FILE(FLIGHT4)`.
 6. **Open the file** - run `CEMT SET FILE(FLIGHT4) OPEN ENABLED` (or verify it is open and enabled with `READ` and `UPDATE`).
 7. **Run the transaction** - clear the 3270 screen and type `FLT4`.
 
-After recompiling `FLIGHT4`, run `CEMT SET PROGRAM(FLIGHT4) NEWCOPY` in CICS. If you recreate/reload the VSAM dataset with [DEFKSDS.jcl](JCL/DEFKSDS.jcl), close the file in CICS first (`CEMT SET FILE(FLIGHT4) CLOSED`) and reopen it afterward (`CEMT SET FILE(FLIGHT4) OPEN ENABLED`).
+After recompiling `FLIGHT4`, run `CEMT SET PROGRAM(FLIGHT4) NEWCOPY` in CICS. If you recreate/reload the VSAM dataset with [`DEFKSDS.jcl`](JCL/DEFKSDS.jcl), close the file in CICS first (`CEMT SET FILE(FLIGHT4) CLOSED`) and reopen it afterward (`CEMT SET FILE(FLIGHT4) OPEN ENABLED`).
 
 ## Key CICS/COBOL Concepts Used
 
@@ -236,6 +236,6 @@ After recompiling `FLIGHT4`, run `CEMT SET PROGRAM(FLIGHT4) NEWCOPY` in CICS. If
 
 - `FLGHTNUM` on the BMS map is 8 bytes wide to allow extra input/testing, while the VSAM KSDS key (`FLT-NUMBER`) is 6 bytes.
 - An optional `WS-LAST-UPDATE` timestamp field was not added to the screen or record layout.
-- Defensive `ON SIZE ERROR` and `REWRITE` failure branches are implemented in [FLIGHT4.cbl](COBOL/FLIGHT4.cbl) but were not triggered manually during testing.
-- Always close `FLIGHT4` in CICS (`CEMT SET FILE(FLIGHT4) CLOSED`) before running [DEFKSDS.jcl](JCL/DEFKSDS.jcl) to avoid VSAM `SHAREOPTIONS` / enqueue conflicts.
-- [CICS.FLIGHTS.MASTER.AFTER](DATA/CICS.FLIGHTS.MASTER.AFTER) reflects the exact state of the VSAM file after executing all manual test scenarios above.
+- Defensive `ON SIZE ERROR` and `REWRITE` failure branches are implemented in [`FLIGHT4.cbl`](COBOL/FLIGHT4.cbl) but were not triggered manually during testing.
+- Always close `FLIGHT4` in CICS (`CEMT SET FILE(FLIGHT4) CLOSED`) before running [`DEFKSDS.jcl`](JCL/DEFKSDS.jcl) to avoid VSAM `SHAREOPTIONS` / enqueue conflicts.
+- [`CICS.FLIGHTS.MASTER.AFTER`](DATA/CICS.FLIGHTS.MASTER.AFTER) reflects the exact state of the VSAM file after executing all manual test scenarios above.
